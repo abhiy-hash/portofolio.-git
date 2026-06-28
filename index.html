@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhiy_hash | Junior Web Developer</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ========================================
+           RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f1f5f9;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #bf3bfa;
+            color: white;
+        }
+
+        /* ========================================
+           MATRIX BACKGROUND - UNGU NEON
+        ======================================== */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.78);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ========================================
+           CONTENT
+        ======================================== */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========================================
+           SCROLLBAR
+        ======================================== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #bf3bfa; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+        /* ========================================
+           NAVIGATION
+        ======================================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(191, 59, 250, 0.15);
+            flex-wrap: wrap;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 28px;
+            font-weight: 900;
+            color: #bf3bfa;
+            text-shadow: 0 0 30px rgba(191, 59, 250, 0.4);
+        }
+
+        .logo span {
+            color: #f1f5f9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #bf3bfa;
+            transition: 0.3s;
+            box-shadow: 0 0 10px #bf3bfa;
+        }
+
+        .nav-links a:hover {
+            color: #bf3bfa;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #f1f5f9;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ========================================
+           HERO
+        ======================================== */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(191, 59, 250, 0.12);
+            color: #bf3bfa;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(191, 59, 250, 0.2);
+            margin-bottom: 24px;
+            animation: pulseGlow 2s infinite;
+            box-shadow: 0 0 20px rgba(191, 59, 250, 0.1);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(191, 59, 250, 0.1);
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: scale(1.02);
+                box-shadow: 0 0 40px rgba(191, 59, 250, 0.2);
+            }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #bf3bfa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(191, 59, 250, 0.2);
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats .stat {
+            text-align: center;
+        }
+
+        .hero-stats .stat .number {
+            font-size: 28px;
+            font-weight: 900;
+            color: #bf3bfa;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.3);
+        }
+
+        .hero-stats .stat .label {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* ========================================
+           BUTTONS
+        ======================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #bf3bfa, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 30px rgba(191, 59, 250, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 40px rgba(191, 59, 250, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #f1f5f9;
+            border: 2px solid #334155;
+        }
+
+        .btn-outline:hover {
+            border-color: #bf3bfa;
+            color: #bf3bfa;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(191, 59, 250, 0.1);
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            background: #20b85a;
+            color: white;
+        }
+
+        .btn-wa i {
+            font-size: 26px;
+        }
+
+        .btn-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #EA4335;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(234, 67, 53, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-email:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(234, 67, 53, 0.4);
+            background: #d33426;
+            color: white;
+        }
+
+        .btn-email i {
+            font-size: 20px;
+        }
+
+        .btn-group-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* ========================================
+           SECTIONS
+        ======================================== */
+        .section {
+            padding: 60px 0;
+            border-top: 1px solid rgba(191, 59, 250, 0.08);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title .highlight {
+            color: #bf3bfa;
+            text-shadow: 0 0 30px rgba(191, 59, 250, 0.2);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           ABOUT
+        ======================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(191, 59, 250, 0.1);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            border-color: rgba(191, 59, 250, 0.3);
+            box-shadow: 0 0 40px rgba(191, 59, 250, 0.05);
+        }
+
+        .about-card h3 {
+            color: #bf3bfa;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .about-card ul li {
+            color: #94a3b8;
+            padding: 6px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-card ul li i {
+            color: #bf3bfa;
+            font-size: 16px;
+        }
+
+        .about-card .quote {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(191, 59, 250, 0.06);
+            border-radius: 10px;
+            border-left: 3px solid #bf3bfa;
+            font-style: italic;
+            color: #bf3bfa;
+            font-size: 15px;
+        }
+
+        /* ========================================
+           SKILLS
+        ======================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-item {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(191, 59, 250, 0.08);
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: #bf3bfa;
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(191, 59, 250, 0.1);
+        }
+
+        .skill-item i {
+            font-size: 28px;
+            color: #bf3bfa;
+            display: block;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.2);
+        }
+
+        .skill-item span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        /* ========================================
+           PROJECT
+        ======================================== */
+        .project-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(191, 59, 250, 0.1);
+            max-width: 750px;
+            margin: 0 auto;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(191, 59, 250, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 0 50px rgba(191, 59, 250, 0.05);
+        }
+
+        .project-card .icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .project-card .sub {
+            text-align: center;
+            color: #bf3bfa;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .project-card .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            margin: 16px 0;
+        }
+
+        .project-card .features li {
+            color: #94a3b8;
+            font-size: 14px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-card .features li i {
+            color: #bf3bfa;
+            font-size: 14px;
+        }
+
+        .project-card .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .project-card .tech span {
+            background: rgba(191, 59, 250, 0.1);
+            color: #bf3bfa;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(191, 59, 250, 0.1);
+        }
+
+        .project-card .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-card .btn-group .btn {
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+
+        .project-live-badge {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* ========================================
+           SERVICES
+        ======================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid rgba(191, 59, 250, 0.08);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #bf3bfa;
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(191, 59, 250, 0.05);
+        }
+
+        .service-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .service-card h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .service-card .price {
+            color: #bf3bfa;
+            font-weight: 700;
+            font-size: 18px;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.1);
+        }
+
+        .service-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* ========================================
+           TESTIMONI
+        ======================================== */
+        .testimoni-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(191, 59, 250, 0.1);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimoni-card .stars {
+            color: #f59e0b;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .testimoni-card .quote {
+            color: #94a3b8;
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimoni-card .quote a {
+            color: #bf3bfa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .testimoni-card .quote a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.3);
+        }
+
+        .testimoni-card .note {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(191, 59, 250, 0.06);
+            border-radius: 10px;
+            color: #bf3bfa;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           FAQ
+        ======================================== */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(191, 59, 250, 0.06);
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(191, 59, 250, 0.15);
+        }
+
+        .faq-item h4 {
+            color: #bf3bfa;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .faq-item p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .faq-item p a {
+            color: #bf3bfa;
+            text-decoration: none;
+        }
+
+        .faq-item p a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           CTA SECTION
+        ======================================== */
+        .cta-section {
+            background: rgba(191, 59, 250, 0.04);
+            border: 1px solid rgba(191, 59, 250, 0.1);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .cta-section:hover {
+            border-color: rgba(191, 59, 250, 0.2);
+            box-shadow: 0 0 50px rgba(191, 59, 250, 0.03);
+        }
+
+        .cta-section h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .cta-section h2 .highlight {
+            color: #bf3bfa;
+            text-shadow: 0 0 30px rgba(191, 59, 250, 0.2);
+        }
+
+        .cta-section p {
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        .cta-section .highlight-text {
+            color: #bf3bfa;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.1);
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(191, 59, 250, 0.08);
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer .social a {
+            color: #64748b;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .footer .social a:hover {
+            color: #bf3bfa;
+            transform: translateY(-3px);
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.2);
+        }
+
+        .footer .heart {
+            color: #bf3bfa;
+        }
+
+        .footer .demo-link {
+            color: #bf3bfa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer .demo-link:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 20px rgba(191, 59, 250, 0.2);
+        }
+
+        /* ========================================
+           ANIMASI FADE IN
+        ======================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 16px 0;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .hero-stats .stat .number {
+                font-size: 22px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card .features {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-wa,
+            .btn-email {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 24px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .cta-section h2 {
+                font-size: 24px;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+    MATRIX UNGU NEON - BACKGROUND
+    ======================================== -->
+    <canvas id="matrixCanvas"></canvas>
+    <div class="overlay"></div>
+
+    <!-- ========================================
+    CONTENT
+    ======================================== -->
+    <div class="content">
+
+        <!-- ===== NAVIGATION ===== -->
+        <nav class="navbar">
+            <div class="logo">Abhiy<span>_hash</span></div>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#skills">Skill</a></li>
+                <li><a href="#project">Proyek</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Hubungi</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== HERO ===== -->
+        <section class="hero fade-in">
+            <div class="hero-badge">🎯 Mencari Client Pertama!</div>
+            <h1>
+                Saya <span class="highlight">Abhiy_hash</span><br />
+                Junior Web Developer
+            </h1>
+            <p>
+                Saya baru memulai karir sebagai web developer. 
+                Saya sudah punya 1 project selesai (<strong>KasirPro</strong>) 
+                dan sedang mencari client pertama untuk belajar & berkembang bersama.
+            </p>
+            <div class="btn-group">
+                <a href="#project" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Lihat Proyek
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-phone"></i> Hubungi Saya
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="number">1</div>
+                    <div class="label">Project Selesai</div>
+                </div>
+                <div class="stat">
+                    <div class="number">0</div>
+                    <div class="label">Client</div>
+                </div>
+                <div class="stat">
+                    <div class="number">100%</div>
+                    <div class="label">Semangat!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section class="section" id="about">
+            <h2 class="section-title fade-in">Tentang <span class="highlight">Saya</span></h2>
+            <p class="section-subtitle fade-in">Perjalanan saya sebagai developer pemula</p>
+
+            <div class="about-grid">
+                <div class="about-card fade-in delay-1">
+                    <h3>👋 Halo! Saya Abhiy_hash</h3>
+                    <p>
+                        Saya adalah seorang Junior Web Developer yang baru memulai 
+                        perjalanan di dunia pengembangan web.
+                    </p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Punya 1 project selesai (KasirPro)</li>
+                        <li><i class="fas fa-check-circle"></i> Sedang mencari client pertama</li>
+                        <li><i class="fas fa-check-circle"></i> Ingin belajar sambil bekerja</li>
+                        <li><i class="fas fa-check-circle"></i> Ingin membangun portofolio nyata</li>
+                    </ul>
+                    <div class="quote">
+                        💬 "Saya mungkin baru, tapi saya serius membangun karir ini!"
+                    </div>
+                </div>
+
+                <div class="about-card fade-in delay-2">
+                    <h3>🎯 Yang Sudah Saya Kuasai</h3>
+                    <ul>
+                        <li><i class="fas fa-code"></i> HTML, CSS, JavaScript</li>
+                        <li><i class="fab fa-python"></i> Python (Dasar)</li>
+                        <li><i class="fas fa-mobile-alt"></i> Desain Responsif</li>
+                        <li><i class="fas fa-cash-register"></i> Sistem Kasir & Manajemen Data</li>
+                        <li><i class="fas fa-database"></i> LocalStorage untuk Penyimpanan Data</li>
+                    </ul>
+                    <div style="margin-top: 16px; padding: 12px; background: rgba(191,59,250,0.06); border-radius: 10px; border-left: 3px solid #bf3bfa;">
+                        <p style="color: #bf3bfa; font-size: 14px; font-weight: 600;">
+                            📌 "Saya belajar setiap hari dan siap bantu Anda!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section class="section" id="skills">
+            <h2 class="section-title fade-in">Tech <span class="highlight">Stack</span></h2>
+            <p class="section-subtitle fade-in">Teknologi yang saya gunakan</p>
+
+            <div class="skills-grid">
+                <div class="skill-item fade-in delay-1">
+                    <i class="fab fa-html5"></i>
+                    <span>HTML5</span>
+                </div>
+                <div class="skill-item fade-in delay-1">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS3</span>
+                </div>
+                <div class="skill-item fade-in delay-1">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </div>
+                <div class="skill-item fade-in delay-2">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </div>
+                <div class="skill-item fade-in delay-2">
+                    <i class="fas fa-database"></i>
+                    <span>LocalStorage</span>
+                </div>
+                <div class="skill-item fade-in delay-3">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Responsive</span>
+                </div>
+                <div class="skill-item fade-in delay-3">
+                    <i class="fas fa-file-excel"></i>
+                    <span>SheetJS</span>
+                </div>
+                <div class="skill-item fade-in delay-4">
+                    <i class="fas fa-print"></i>
+                    <span>Web Print</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECT ===== -->
+        <section class="section" id="project">
+            <h2 class="section-title fade-in">🚀 Proyek <span class="highlight">Saya</span></h2>
+            <p class="section-subtitle fade-in">Bukti bahwa saya bisa!</p>
+
+            <div class="project-card fade-in">
+                <div class="icon">🏪</div>
+                <span class="project-live-badge">✅ LIVE DEMO</span>
+                <h3>KasirPro</h3>
+                <div class="sub">Sistem Kasir & Gudang untuk UMKM</div>
+                <p>
+                    Ini adalah project pertama yang sudah saya selesaikan. 
+                    Dibangun dari nol dengan HTML, CSS, JavaScript, dan LocalStorage.
+                    <br /><br />
+                    <strong style="color: #bf3bfa;">🔗 Live Demo:</strong> 
+                    <a href="https://abhiy-hash.github.io/kasirPro/" target="_blank" style="color: #bf3bfa; text-decoration: underline; transition: 0.3s;">
+                        abhiy-hash.github.io/kasirPro
+                    </a>
+                </p>
+
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Transaksi cepat + struk otomatis</li>
+                    <li><i class="fas fa-check"></i> Manajemen stok real-time</li>
+                    <li><i class="fas fa-check"></i> Laporan keuangan + export Excel</li>
+                    <li><i class="fas fa-check"></i> Diskon timer & fitur hutang</li>
+                    <li><i class="fas fa-check"></i> Cetak struk via Bluetooth/USB</li>
+                    <li><i class="fas fa-check"></i> Dark/light mode</li>
+                </ul>
+
+                <div class="tech">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>LocalStorage</span>
+                    <span>SheetJS</span>
+                </div>
+
+                <div class="btn-group">
+                    <a href="https://abhiy-hash.github.io/kasirPro/" target="_blank" class="btn btn-primary" style="padding:10px 24px; font-size:14px;">
+                        <i class="fas fa-play"></i> Live Demo
+                    </a>
+                </div>
+
+                <div style="margin-top: 16px; padding: 12px; background: rgba(191,59,250,0.06); border-radius: 10px; text-align: center;">
+                    <p style="color: #bf3bfa; font-size: 14px; font-weight: 600;">
+                        💡 "Ini bukti bahwa saya bisa! Saya siap bikin project untuk Anda!"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES ===== -->
+        <section class="section" id="services">
+            <h2 class="section-title fade-in">🛠️ Yang Saya <span class="highlight">Bisa Bantu</span></h2>
+            <p class="section-subtitle fade-in">Harga ramah untuk client pertama!</p>
+
+            <div class="services-grid">
+                <div class="service-card fade-in delay-1">
+                    <div class="icon">💌</div>
+                    <h4>Undangan Digital</h4>
+                    <div class="price">Mulai Rp 100k</div>
+                    <p>Pernikahan, ulang tahun, acara spesial</p>
+                </div>
+                <div class="service-card fade-in delay-1">
+                    <div class="icon">📄</div>
+                    <h4>Portfolio & CV Online</h4>
+                    <div class="price">Mulai Rp 150k</div>
+                    <p>Lamaran kerja, beasiswa, profesional</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <div class="icon">🎯</div>
+                    <h4>Landing Page</h4>
+                    <div class="price">Mulai Rp 200k</div>
+                    <p>Promosi produk, jasa, branding</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <div class="icon">🏪</div>
+                    <h4>Sistem Kasir/Toko Online</h4>
+                    <div class="price">Mulai Rp 350k</div>
+                    <p>Stok, kasir, laporan keuangan</p>
+                </div>
+                <div class="service-card fade-in delay-3">
+                    <div class="icon">🎨</div>
+                    <h4>Desain UI/UX</h4>
+                    <div class="price">Mulai Rp 100k</div>
+                    <p>Tampilan modern & user-friendly</p>
+                </div>
+                <div class="service-card fade-in delay-3">
+                    <div class="icon">✏️</div>
+                    <h4>Custom Request</h4>
+                    <div class="price">Nego 😊</div>
+                    <p>Website sesuai kebutuhan Anda</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px; color: #94a3b8; font-size: 14px;">
+                💰 Harga ramah karena saya masih baru dan ingin membangun portofolio.
+                <br />Tapi hasil tetap saya kerjakan dengan serius!
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONI ===== -->
+        <section class="section" id="testimoni">
+            <h2 class="section-title fade-in">💬 <span class="highlight">Testimoni</span></h2>
+            <p class="section-subtitle fade-in">Belum ada, tapi siap menerima yang pertama!</p>
+
+            <div class="testimoni-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="quote">
+                    "Saya belum punya testimoni dari client karena saya baru memulai. 
+                    Tapi saya punya bukti nyata: project KasirPro yang sudah saya buat dan 
+                    bisa dilihat langsung di <a href='https://abhiy-hash.github.io/kasirPro/' target='_blank'>sini</a>."
+                </div>
+                <div class="note">
+                    💡 "Biar saya jadi client pertama Anda, dan Anda jadi testimoni saya!"
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ ===== -->
+        <section class="section" id="faq">
+            <h2 class="section-title fade-in">❓ <span class="highlight">FAQ</span></h2>
+            <p class="section-subtitle fade-in">Pertanyaan yang mungkin Anda tanyakan</p>
+
+            <div class="faq-grid">
+                <div class="faq-item fade-in delay-1">
+                    <h4>💰 Kenapa harga Anda murah?</h4>
+                    <p>Karena saya baru memulai dan ingin belajar sambil membangun portofolio.</p>
+                </div>
+                <div class="faq-item fade-in delay-1">
+                    <h4>📌 Saya takut hasilnya jelek?</h4>
+                    <p>Saya punya bukti (KasirPro) yang sudah saya buat. Lihat sendiri hasilnya di <a href='https://abhiy-hash.github.io/kasirPro/' target='_blank'>sini</a>!</p>
+                </div>
+                <div class="faq-item fade-in delay-2">
+                    <h4>🔧 Saya bisa minta revisi?</h4>
+                    <p>Bisa! Revisi GRATIS sampai Anda puas.</p>
+                </div>
+                <div class="faq-item fade-in delay-2">
+                    <h4>⏱️ Berapa lama prosesnya?</h4>
+                    <p>3-7 hari. Saya update progress setiap hari.</p>
+                </div>
+                <div class="faq-item fade-in delay-3">
+                    <h4>💳 Bagaimana cara bayar?</h4>
+                    <p>50% DP, 50% setelah selesai. Transfer atau COD.</p>
+                </div>
+                <div class="faq-item fade-in delay-3">
+                    <h4>📌 Saya masih ragu, bagaimana?</h4>
+                    <p>Konsultasi dulu aja! Gratis dan tanpa paksaan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA / CONTACT ===== -->
+        <section class="section" id="contact">
+            <div class="cta-section fade-in">
+                <h2>✉️ Saya Mencari <span class="highlight">Client Pertama</span> Saya!</h2>
+                <p>
+                    Saya sadar, saya masih baru. Tapi saya juga sadar bahwa saya bisa bantu Anda 
+                    dengan website yang rapi & harga ramah.
+                </p>
+                <div class="highlight-text">
+                    📌 "Saya belum punya client, tapi saya punya bukti dan semangat!"
+                </div>
+
+                <div class="btn-group-cta">
+                    <!-- TOMBOL WHATSAPP -->
+                    <a href="https://wa.me/6283170862725?text=Halo%20Abhiy!%20Saya%20tertarik%20dengan%20jasa%20web%20developer%20yang%20Anda%20tawarkan.%20Saya%20ingin%20konsultasi%20untuk%20membuat%20website.%20Terima%20kasih!%20😊"
+                       target="_blank"
+                       class="btn-wa">
+                        <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                    </a>
+
+                    <!-- TOMBOL EMAIL -->
+                    <a href="mailto:abhiyhash2431@gmail.com?subject=Konsultasi%20Pembuatan%20Website&body=Halo%20Abhiy!%0A%0ASaya%20tertarik%20dengan%20jasa%20web%20developer%20yang%20Anda%20tawarkan.%0A%0ASaya%20ingin%20konsultasi%20untuk%20membuat%3A%0A-%20%5Bjenis%20website%5D%0A-%20%5Bkebutuhan%20khusus%5D%0A%0ATerima%20kasih!%0A%0A%5BNama%20Anda%5D"
+                       target="_blank"
+                       class="btn-email">
+                        <i class="fas fa-envelope"></i> Kirim Email
+                    </a>
+                </div>
+
+                <div style="margin-top: 16px; color: #64748b; font-size: 14px;">
+                    Butuh setting cepat / mau request fitur? chat aja langsung,gratis kok😊.
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="social">
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://abhiy-hash.github.io/kasirPro/" target="_blank"><i class="fas fa-cash-register"></i></a>
+                <a href="https://wa.me/6283170862725" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:abhiyhash2431@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>
+                © 2024 <strong>Abhiy_hash</strong> — Dibuat dengan 
+                <i class="fas fa-heart heart"></i> dan semangat belajar
+            </p>
+            <p style="font-size: 12px; color: #475569; margin-top: 4px;">
+                Junior Web Developer | Mencari Client Pertama
+            </p>
+            <p style="font-size: 12px; color: #475569; margin-top: 4px;">
+                🔗 Demo KasirPro: <a href="https://abhiy-hash.github.io/kasirPro/" target="_blank" class="demo-link">abhiy-hash.github.io/kasirPro</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ========================================
+    MATRIX UNGU NEON - JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ============================================
+        // MATRIX RAIN EFFECT - UNGU NEON
+        // ============================================
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, columns, drops;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            columns = Math.floor(width / 18);
+            drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.random() * -100;
+            }
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Karakter: angka + huruf (gaya matrix)
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
+        function drawMatrix() {
+            // Transparansi untuk efek trailing
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+            ctx.fillRect(0, 0, width, height);
+
+            // Warna ungu neon
+            ctx.fillStyle = '#bf3bfa';
+            ctx.font = '16px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * 18;
+                const y = drops[i] * 18;
+
+                // Efek glow
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#bf3bfa';
+
+                // Random opacity untuk efek depth
+                const opacity = Math.random() * 0.6 + 0.4;
+                ctx.globalAlpha = opacity;
+
+                ctx.fillText(char, x, y);
+
+                // Reset
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+
+                // Reset posisi jika sudah turun
+                if (y > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        // ============================================
+        // MOBILE MENU
+        // ============================================
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('open');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ============================================
+        // FADE IN ON SCROLL
+        // ============================================
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+
+        console.log('🚀 Portfolio Abhiy_hash v3.0 - UNGU NEON MATRIX');
+        console.log('💜 Matrix background aktif!');
+        console.log('🔗 KasirPro: https://abhiy-hash.github.io/kasirPro/');
+    </script>
+
+</body>
+</html>
